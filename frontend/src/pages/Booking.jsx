@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { api } from "../lib/api";
+import { validateEmail } from "../lib/email";
 
 export default function Booking() {
   const [params] = useSearchParams();
@@ -31,13 +32,29 @@ export default function Booking() {
     api.get("/sponsor-tiers").then((r) => setTiers(r.data));
   }, []);
 
-  const update = (k, v) => setForm({ ...form, [k]: v });
+  const update = (k, v) => {
+    setForm({ ...form, [k]: v });
+    if (k === "organizer_email") {
+      const r = validateEmail(v);
+      setEmailError(v ? (r.valid ? "" : r.error) : "");
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     setError("");
     if (!form.organizer_name || !form.organizer_email) {
       setError("Name and email are required.");
+      return;
+    }
+    const r = validateEmail(form.organizer_email);
+    if (!r.valid) {
+      setEmailError(r.error);
+      setError("Please fix the email field before submitting.");
+      return;
+    }
+    if (!policyAccepted) {
+      setError("Please accept the Terms, Privacy and Cookie policies to continue.");
       return;
     }
     setSubmitting(true);
@@ -106,8 +123,21 @@ export default function Booking() {
                 type="email"
                 value={form.organizer_email}
                 onChange={(e) => update("organizer_email", e.target.value)}
+                aria-invalid={emailError ? "true" : "false"}
+                aria-describedby="org-email-help"
                 required
               />
+              {emailError && (
+                <p
+                  id="org-email-help"
+                  data-testid="booking-email-error"
+                  className="mt-1 text-xs"
+                  style={{ color: "#DC2626" }}
+                  role="alert"
+                >
+                  {emailError}
+                </p>
+              )}
             </div>
             <div>
               <label className="oce-label" htmlFor="phone">Phone</label>
@@ -247,10 +277,31 @@ export default function Booking() {
           </p>
         )}
 
+        <label
+          className="mt-6 flex items-start gap-3 text-sm"
+          style={{ color: "var(--text-secondary)" }}
+          data-testid="booking-policy-label"
+        >
+          <input
+            type="checkbox"
+            data-testid="booking-policy-checkbox"
+            checked={policyAccepted}
+            onChange={(e) => setPolicyAccepted(e.target.checked)}
+            required
+            style={{ marginTop: 3 }}
+          />
+          <span>
+            I have read and agree to the{" "}
+            <Link to="/terms" style={{ textDecoration: "underline" }}>Terms</Link>,{" "}
+            <Link to="/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</Link> and{" "}
+            <Link to="/cookies" style={{ textDecoration: "underline" }}>Cookie Policy</Link>.
+          </span>
+        </label>
+
         <div className="mt-6 flex gap-3 flex-wrap">
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !policyAccepted || !!emailError}
             className="oce-btn oce-btn--primary"
             data-testid="booking-submit"
           >

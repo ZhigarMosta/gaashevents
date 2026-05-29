@@ -9,6 +9,8 @@ import Matchboard from "./pages/Matchboard";
 import { CaseStudies, CaseStudyDetail } from "./pages/CaseStudies";
 import Booking from "./pages/Booking";
 import Contact from "./pages/Contact";
+import { Privacy, CookiePolicy, Terms } from "./pages/Policies";
+import CookieBanner from "./components/CookieBanner";
 
 function NotFound() {
   return (
@@ -34,8 +36,12 @@ function App() {
           <Route path="/case-study/:id" element={<CaseStudyDetail />} />
           <Route path="/booking" element={<Booking />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/cookies" element={<CookiePolicy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieBanner />
       </Shell>
     </BrowserRouter>
   );

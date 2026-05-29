@@ -1,16 +1,35 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
+import { validateEmail } from "../lib/email";
 
 export default function Contact() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [done, setDone] = useState(false);
   const [err, setErr] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [policyAccepted, setPolicyAccepted] = useState(false);
+
+  const onEmailChange = (v) => {
+    setEmail(v);
+    const r = validateEmail(v);
+    setEmailError(v ? (r.valid ? "" : r.error) : "");
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     setErr("");
+    const r = validateEmail(email);
+    if (!r.valid) {
+      setEmailError(r.error);
+      setErr("Please fix the email before submitting.");
+      return;
+    }
+    if (!policyAccepted) {
+      setErr("Please accept the Terms, Privacy and Cookie policies to continue.");
+      return;
+    }
     try {
       await api.post("/leads", { email, name, source: "sponsor_pack" });
       setDone(true);
@@ -74,11 +93,49 @@ export default function Contact() {
                         type="email"
                         required
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => onEmailChange(e.target.value)}
+                        aria-invalid={emailError ? "true" : "false"}
+                        aria-describedby="lead-email-help"
                       />
+                      {emailError && (
+                        <p
+                          id="lead-email-help"
+                          data-testid="lead-email-error"
+                          className="mt-1 text-xs"
+                          style={{ color: "#DC2626" }}
+                          role="alert"
+                        >
+                          {emailError}
+                        </p>
+                      )}
                     </div>
-                    {err && <p className="text-sm mt-2" style={{ color: "#DC2626" }}>{err}</p>}
-                    <button type="submit" className="oce-btn oce-btn--gold mt-4 w-full" data-testid="lead-submit">
+                    <label
+                      className="mt-3 flex items-start gap-2 text-xs"
+                      style={{ color: "var(--text-secondary)" }}
+                      data-testid="lead-policy-label"
+                    >
+                      <input
+                        type="checkbox"
+                        data-testid="lead-policy-checkbox"
+                        checked={policyAccepted}
+                        onChange={(e) => setPolicyAccepted(e.target.checked)}
+                        required
+                        style={{ marginTop: 3 }}
+                      />
+                      <span>
+                        I agree to the{" "}
+                        <Link to="/terms" style={{ textDecoration: "underline" }}>Terms</Link>,{" "}
+                        <Link to="/privacy" style={{ textDecoration: "underline" }}>Privacy</Link> and{" "}
+                        <Link to="/cookies" style={{ textDecoration: "underline" }}>Cookie Policy</Link>.
+                      </span>
+                    </label>
+                    {err && <p className="text-sm mt-2" style={{ color: "#DC2626" }} data-testid="lead-error">{err}</p>}
+                    <button
+                      type="submit"
+                      disabled={!policyAccepted || !!emailError}
+                      className="oce-btn oce-btn--gold mt-4 w-full"
+                      data-testid="lead-submit"
+                    >
                       Download Sponsor Pack
                     </button>
                   </>

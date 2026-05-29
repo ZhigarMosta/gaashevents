@@ -4,7 +4,7 @@ Concierge casino entertainment for North American fundraising events.
 """
 from fastapi import FastAPI, APIRouter, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,6 +13,7 @@ import sqlite3
 import json
 import math
 import os
+import re
 import uuid
 import logging
 
@@ -192,11 +193,64 @@ def seed_db() -> None:
 
 
 # -----------------------------------------------------------------------------
+# Strict email validator (mirrors frontend rules)
+# -----------------------------------------------------------------------------
+_LOCAL_RE = re.compile(r"^[A-Za-z0-9._+\-]+$")
+_LABEL_RE = re.compile(r"^[A-Za-z0-9-]+$")
+_TLD_RE = re.compile(r"^[A-Za-z]+$")
+
+
+def validate_strict_email(value: str) -> str:
+    v = (value or "").strip()
+    if not v:
+        raise ValueError("Email is required.")
+    if any(ch.isspace() for ch in v):
+        raise ValueError("Spaces are not allowed in email.")
+    if len(v) > 254:
+        raise ValueError("Email must be 254 characters or fewer.")
+    if v.count("@") != 1:
+        raise ValueError('Email must contain exactly one "@" symbol.')
+    local, domain = v.split("@")
+    if not local:
+        raise ValueError("Local part cannot be empty.")
+    if len(local) > 64:
+        raise ValueError("Local part must be 64 characters or fewer.")
+    if not domain:
+        raise ValueError("Domain cannot be empty.")
+    if not _LOCAL_RE.match(local):
+        raise ValueError("Local part contains forbidden characters.")
+    if local.startswith(".") or local.endswith("."):
+        raise ValueError("Local part cannot start or end with a dot.")
+    if ".." in local:
+        raise ValueError("Consecutive dots are not allowed in local part.")
+    if domain.startswith(".") or domain.endswith("."):
+        raise ValueError("Domain cannot start or end with a dot.")
+    if ".." in domain:
+        raise ValueError("Consecutive dots are not allowed in domain.")
+    labels = domain.split(".")
+    if len(labels) < 2:
+        raise ValueError("Domain must include a top-level domain (TLD).")
+    for lab in labels[:-1]:
+        if not lab:
+            raise ValueError("Empty domain label is not allowed.")
+        if not _LABEL_RE.match(lab):
+            raise ValueError("Domain may contain only Latin letters, digits and hyphens.")
+        if lab.startswith("-") or lab.endswith("-"):
+            raise ValueError("Domain label cannot start or end with a hyphen.")
+    tld = labels[-1]
+    if not _TLD_RE.match(tld):
+        raise ValueError("TLD must contain Latin letters only.")
+    if len(tld) < 2 or len(tld) > 24:
+        raise ValueError("TLD length must be between 2 and 24 characters.")
+    return v
+
+
+# -----------------------------------------------------------------------------
 # Schemas
 # -----------------------------------------------------------------------------
 class BookingIn(BaseModel):
     organizer_name: str = Field(..., min_length=1)
-    organizer_email: EmailStr
+    organizer_email: str
     phone: Optional[str] = None
     event_date: Optional[str] = None
     venue_id: Optional[str] = None
@@ -209,12 +263,22 @@ class BookingIn(BaseModel):
     locale: Optional[str] = "en-US"
     opt_in_marketing: Optional[bool] = False
 
+    @field_validator("organizer_email")
+    @classmethod
+    def _validate_email(cls, v: str) -> str:
+        return validate_strict_email(v)
+
 
 class LeadIn(BaseModel):
-    email: EmailStr
+    email: str
     name: Optional[str] = None
     source: Optional[str] = "sponsor_pack"
     payload: Optional[Dict[str, Any]] = None
+
+    @field_validator("email")
+    @classmethod
+    def _validate_email(cls, v: str) -> str:
+        return validate_strict_email(v)
 
 
 class ROIInput(BaseModel):

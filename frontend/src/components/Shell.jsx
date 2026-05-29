@@ -147,10 +147,23 @@ export default function Shell({ children }) {
               </div>
               <ul className="mt-3 space-y-2 text-sm" style={{ color: "#AAB6C4" }}>
                 <li>
-                  <a href="#terms" data-testid="footer-terms">Terms</a>
+                  <Link to="/terms" style={{ color: "#E6EEF5" }} data-testid="footer-terms">Terms</Link>
                 </li>
                 <li>
-                  <a href="#privacy" data-testid="footer-privacy">Privacy Policy</a>
+                  <Link to="/privacy" style={{ color: "#E6EEF5" }} data-testid="footer-privacy">Privacy Policy</Link>
+                </li>
+                <li>
+                  <Link to="/cookies" style={{ color: "#E6EEF5" }} data-testid="footer-cookies">Cookie Policy</Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent("oce-open-cookie-settings"))}
+                    data-testid="footer-cookie-settings"
+                    style={{ background: "none", border: 0, padding: 0, color: "#E6EEF5", cursor: "pointer" }}
+                  >
+                    Cookie preferences
+                  </button>
                 </li>
               </ul>
             </div>
