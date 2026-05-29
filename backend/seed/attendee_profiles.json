@@ -1,0 +1,5 @@
+[
+  {"id": "att-wealthy-donor", "label": "Major Donor", "type": "major_donor", "avg_ticket": 500, "donation_rate": 0.45, "avg_donation_usd": 2500},
+  {"id": "att-young-couple", "label": "Wedding Guest Couple", "type": "young_philanthropist", "avg_ticket": 120, "donation_rate": 0.15, "avg_donation_usd": 250},
+  {"id": "att-recurring", "label": "Recurring Donor", "type": "recurring_donor", "avg_ticket": 180, "donation_rate": 0.30, "avg_donation_usd": 400}
+]

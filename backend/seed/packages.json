@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pkg-signature-wknd",
+    "name": "Signature Weekend Casino Concierge",
+    "format": "Casino Gala",
+    "summary": "Four tables, cruise-style crowd management, concierge dealer team, and premium hospitality panels.",
+    "description": "Full weekend entertainment and concierge planning for a two-day fundraising gala.",
+    "price_min": 12000,
+    "price_max": 24000,
+    "currency": "USD",
+    "capacity_min": 80,
+    "capacity_max": 350,
+    "included": ["Blackjack x2", "Roulette x1", "Craps x1", "Event manager (1)", "Concierge desk"],
+    "staffing_estimate": {"dealers": 6, "runners": 2, "manager": 1},
+    "add_ons": [
+      {"id": "addon-roulette-lounge", "name": "Roulette Lounge", "price": 4500},
+      {"id": "addon-charity-auction", "name": "Live Charity Auction Production", "price": 3500}
+    ],
+    "compatible_venues": ["venue-bergen-hall", "venue-lincoln-lodge"],
+    "tags": ["weekend", "luxury", "wedding-friendly"]
+  },
+  {
+    "id": "pkg-casino-gala-01",
+    "name": "Casino Gala — Black Tie",
+    "format": "Casino Gala",
+    "summary": "Hospitality-led casino night for 150–300 guests with full table set + concierge.",
+    "description": "VIP concierge desk, licensed dealers, AV package and donor-tier coordination.",
+    "price_min": 32000,
+    "price_max": 45000,
+    "currency": "USD",
+    "capacity_min": 150,
+    "capacity_max": 300,
+    "included": ["Venue liaison", "Licensed dealers", "VIP concierge desk", "AV package", "Donor tier coordination"],
+    "staffing_estimate": {"dealers": 10, "runners": 3, "manager": 2},
+    "add_ons": [
+      {"id": "addon-photobooth", "name": "Editorial Photo Booth", "price": 2200}
+    ],
+    "compatible_venues": ["venue-nyc-mansion", "venue-bergen-hall"],
+    "tags": ["gala", "black-tie", "luxury"]
+  },
+  {
+    "id": "pkg-intimate-tables",
+    "name": "Intimate Tables — Weekend Suite",
+    "format": "Intimate Tables",
+    "summary": "Two-table boutique experience for wedding-weekend after-parties.",
+    "description": "Designed for under-100-guest gatherings with a single dealer team and lounge styling.",
+    "price_min": 6500,
+    "price_max": 11000,
+    "currency": "USD",
+    "capacity_min": 30,
+    "capacity_max": 100,
+    "included": ["Blackjack x1", "Roulette x1", "Lounge styling", "Host (1)"],
+    "staffing_estimate": {"dealers": 2, "runners": 1, "manager": 1},
+    "add_ons": [],
+    "compatible_venues": ["venue-vancouver-loft", "venue-lincoln-lodge"],
+    "tags": ["intimate", "wedding-friendly", "weekend"]
+  },
+  {
+    "id": "pkg-tournament-evening",
+    "name": "Tournament Evening — Charity Bracket",
+    "format": "Tournament Evening",
+    "summary": "Bracket-style poker tournament with leaderboards and donor prizing.",
+    "description": "Single-elimination format with concierge scoring and on-stage donor recognition.",
+    "price_min": 9000,
+    "price_max": 18000,
+    "currency": "USD",
+    "capacity_min": 60,
+    "capacity_max": 250,
+    "included": ["Poker tables x4", "Live scoring", "MC", "Donor stage moment"],
+    "staffing_estimate": {"dealers": 5, "runners": 2, "manager": 1},
+    "add_ons": [],
+    "compatible_venues": ["venue-bergen-hall", "venue-nyc-mansion"],
+    "tags": ["tournament", "competitive", "charity"]
+  },
+  {
+    "id": "pkg-lounge-activation",
+    "name": "Lounge Activation — Pop-Up Games",
+    "format": "Lounge Activations",
+    "summary": "Pop-up gaming lounge with curated cocktail service and donor mingles.",
+    "description": "Flexible footprint pop-up for cocktail-hour activations during multi-day weekends.",
+    "price_min": 4500,
+    "price_max": 9500,
+    "currency": "USD",
+    "capacity_min": 40,
+    "capacity_max": 180,
+    "included": ["Pop-up tables x2", "Cocktail integration", "Lounge styling"],
+    "staffing_estimate": {"dealers": 2, "runners": 1, "manager": 1},
+    "add_ons": [],
+    "compatible_venues": ["venue-vancouver-loft"],
+    "tags": ["pop-up", "lounge", "cocktail"]
+  }
+]

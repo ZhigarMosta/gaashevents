@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Offline Casino Events — Design Tokens (per design_spec.md) */
+:root {
+    --color-bg: #F7F8FA;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #EEF2F6;
+    --brand-navy: #0A2540;
+    --brand-navy-hover: #081e34;
+    --brand-gold: #C79A3F;
+    --brand-gold-hover: #b8862f;
+    --brand-teal: #0F7A6C;
+    --text-primary: #0B1220;
+    --text-secondary: #374151;
+    --text-muted: #6B7784;
+    --border-subtle: #E1E7EE;
+    --border-soft: #EEF2F6;
+    --focus-ring: rgba(199, 154, 63, 0.35);
+    --shadow-low: 0 1px 2px rgba(10, 18, 32, 0.04), 0 1px 0 rgba(10, 18, 32, 0.02);
+    --shadow-medium: 0 4px 12px rgba(10, 18, 32, 0.06), 0 1px 0 rgba(10, 18, 32, 0.04);
+    --shadow-high: 0 12px 30px rgba(10, 18, 32, 0.10), 0 4px 6px rgba(10, 18, 32, 0.06);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-heading: "Merriweather", "Playfair Display", Georgia, serif;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    /* Shadcn-compat */
+    --background: 0 0% 100%;
+    --foreground: 220 39% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 39% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 39% 6%;
+    --primary: 213 71% 15%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 28% 95%;
+    --secondary-foreground: 213 71% 15%;
+    --muted: 213 28% 95%;
+    --muted-foreground: 213 12% 47%;
+    --accent: 39 53% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 24% 91%;
+    --input: 213 24% 91%;
+    --ring: 39 53% 51%;
+    --radius: 0.5rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+body * {
+    border-color: var(--border-subtle);
+}
+
+a {
+    color: var(--brand-navy);
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+a:hover {
+    color: var(--brand-gold);
+}
+
+/* Custom utility classes */
+@layer components {
+    .oce-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+    @media (min-width: 1024px) {
+        .oce-container {
+            padding-left: 48px;
+            padding-right: 48px;
+        }
+    }
+
+    .oce-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: var(--radius-md);
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition:
+            transform 150ms ease,
+            background-color 150ms ease,
+            box-shadow 150ms ease;
+        border: none;
+    }
+    .oce-btn--primary {
+        background: var(--brand-navy);
+        color: #fff;
+        box-shadow: var(--shadow-low);
+    }
+    .oce-btn--primary:hover {
+        background: var(--brand-navy-hover);
+        transform: translateY(-1px);
+    }
+    .oce-btn--gold {
+        background: var(--brand-gold);
+        color: var(--brand-navy);
+    }
+    .oce-btn--gold:hover {
+        background: var(--brand-gold-hover);
+        transform: translateY(-1px);
+    }
+    .oce-btn--outline {
+        background: transparent;
+        color: var(--brand-navy);
+        border: 1.5px solid var(--brand-navy);
+    }
+    .oce-btn--outline:hover {
+        background: var(--brand-navy);
+        color: #fff;
+    }
+    .oce-btn:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .oce-card {
+        background: var(--color-surface);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        box-shadow: var(--shadow-low);
+        transition:
+            transform 200ms ease,
+            box-shadow 200ms ease;
+    }
+    .oce-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-medium);
+    }
+
+    .oce-eyebrow {
+        font-family: var(--font-body);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--brand-gold);
+    }
+
+    .oce-h1 {
+        font-family: var(--font-heading);
+        font-size: clamp(2rem, 4vw + 0.5rem, 3rem);
+        line-height: 1.1;
+        font-weight: 700;
+    }
+    .oce-h2 {
+        font-family: var(--font-heading);
+        font-size: clamp(1.5rem, 2.2vw + 0.4rem, 2rem);
+        line-height: 1.2;
+        font-weight: 700;
+    }
+    .oce-lead {
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        max-width: 60ch;
+    }
+    .oce-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        background: var(--color-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-body);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .oce-input:focus {
+        outline: none;
+        border-color: var(--brand-navy);
+        box-shadow: 0 0 0 4px rgba(10, 37, 64, 0.08);
+    }
+    .oce-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+    }
+    .oce-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        background: var(--color-surface-muted);
+        color: var(--text-secondary);
+        border-radius: 9999px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+    }
+    .oce-gold-rule {
+        height: 2px;
+        width: 56px;
+        background: var(--brand-gold);
+        border: none;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

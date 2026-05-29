@@ -1,0 +1,27 @@
+{
+  "summary": "First post-MVP test pass. Backend (SQLite/FastAPI): 17/17 pytest tests pass — health, packages (5), venues (4 incl. Bergen Hall, Hudson Heritage Hall, Pacific View Loft, Lincoln Lodge), itineraries, attendee-profiles, sponsor-tiers, case-studies, package detail+404, ROI calc (values match spec exactly: ticket=25000, donation=12000, sponsorship=22500, gross=59500), ROI 422 validation, matchboard score (0-1 + 5-key breakdown), matchboard top sort+limit, sponsor-simulator (net_to_charity + per_tier), booking create/list, booking 422 (missing & bad email), leads. Frontend: Home hero+CTA→/contact, footer compliance text present, Sponsor Tiers toggle+sim, Event Formats (5 cards + CTA), ROI calculator outputs all expected stats and download enabled, Matchboard auto-recompute populates 6 matches with 3 weight sliders, Case Studies (3 cards, /case-study/2025_salem_gala detail renders title), Booking (submit shows booking-thanks + booking-id), Contact sponsor pack submit shows sponsor-pack-success.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Booking page", "issues": ["React hydration warning: <span> cannot be a child of <option> in Booking.jsx select dropdowns (venue/package). Visual-editor instrumentation injects <span> inside <option>. Non-blocking but produces console error on every booking page load."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional) Suppress visual-editor span injection inside <option> tags in Booking.jsx to silence React hydration warning.",
+    "Spec-vs-impl naming drift on Contact form: review_request expected data-testid 'sponsor-pack-email'/'sponsor-pack-submit' but implementation uses 'lead-email'/'lead-submit' (form wrapper is 'sponsor-pack-form', success div is 'sponsor-pack-success'). Functionally works — consider aligning testids or updating spec."
+  ],
+  "critical_code_review_comments": [
+    "server.py is single 606-line file — acceptable for MVP but consider splitting routers/calculators if it grows.",
+    "CORS allow_origins from env defaults to '*' with allow_credentials=True — browsers reject this combination; set explicit origin in production.",
+    "init_db/seed_db run synchronously in @app.on_event('startup') — fine for SQLite seed but on_event is deprecated in modern FastAPI; consider lifespan handler."
+  ],
+  "updated_files": ["/app/backend/tests/test_api.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created 1 TEST_ booking and 1 lead via API tests (persisted in SQLite data.db).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend uses SQLite at /app/backend/data.db, seeded on startup from /app/backend/seed/*.json (idempotent — only seeds when packages table empty). All endpoints under /api prefix. POST schemas use snake_case. Contact page sponsor-pack lead form uses testids lead-name/lead-email/lead-submit (not sponsor-pack-*). ROI output uses testids roi-output, roi-output-list, roi-stat-{label} (not roi-results). Matchboard auto-recomputes on mount; wait ~2-3s for matches-live-region population."
+}

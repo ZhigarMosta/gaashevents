@@ -1,0 +1,35 @@
+[
+  {
+    "id": "2025_salem_gala",
+    "title": "2025 Salem Gala",
+    "date": "2025-10-18",
+    "venue_id": "venue-bergen-hall",
+    "excerpt": "Concierge weekend raised $128K with a 200-guest Bergen Hall takeover and tiered sponsor activations.",
+    "content_md": "## 2025 Salem Gala\n\nA two-day fundraising weekend hosted at Bergen Hall, Portland. Concierge dealer team, four-table casino floor, and a Luminary Circle activation drove a 32% lift over baseline.\n\n**Highlights**\n- Gross raised: $128,000\n- Guests: 200\n- Sponsorship coverage: 47%\n- Time-to-quote: 36 hours",
+    "thumbnail_url": "https://images.unsplash.com/photo-1532635241-17e820acc59f?w=800",
+    "metrics": {"raised_amount": 128000, "guests": 200, "sponsors": 6},
+    "tags": ["wedding-weekend", "luxury", "case-study"]
+  },
+  {
+    "id": "2025_toronto_weekend",
+    "title": "2025 Toronto Weekend",
+    "date": "2025-07-12",
+    "venue_id": "venue-vancouver-loft",
+    "excerpt": "Pop-up lounge activation paired with a wedding-weekend brunch raised $48K for a local literacy fund.",
+    "content_md": "## 2025 Toronto Weekend\n\nThe organizer paired a Saturday cocktail lounge activation with a Sunday brunch auction. The pop-up format kept logistics simple and guest experience high.\n\n**Highlights**\n- Gross raised: $48,000\n- Guests: 110\n- Sponsorship coverage: 28%",
+    "thumbnail_url": "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800",
+    "metrics": {"raised_amount": 48000, "guests": 110, "sponsors": 3},
+    "tags": ["pop-up", "weekend", "case-study"]
+  },
+  {
+    "id": "2026_portland_benefit",
+    "title": "2026 Portland Benefit",
+    "date": "2026-01-22",
+    "venue_id": "venue-lincoln-lodge",
+    "excerpt": "Tournament Evening with a 220-guest bracket cleared $94K and locked four annual sponsors.",
+    "content_md": "## 2026 Portland Benefit\n\nBracket-style poker tournament with concierge scoring. Four sponsors locked into annual commitments after the event.\n\n**Highlights**\n- Gross raised: $94,000\n- Guests: 220\n- Sponsorship coverage: 41%",
+    "thumbnail_url": "https://images.unsplash.com/photo-1606293459333-46f1cb13e2c4?w=800",
+    "metrics": {"raised_amount": 94000, "guests": 220, "sponsors": 4},
+    "tags": ["tournament", "charity", "case-study"]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"id": "tier-luminary", "name": "Luminary Circle", "price": 50000, "benefits": ["Premium branding", "Private VIP reception", "Complimentary table", "On-stage mention"], "revenue_share_pct": 0.05},
+  {"id": "tier-benefactor", "name": "Benefactor Series", "price": 25000, "benefits": ["Stage mention", "Logo in program", "Table upgrade"], "revenue_share_pct": 0.07},
+  {"id": "tier-cornerstone", "name": "Cornerstone Circle", "price": 15000, "benefits": ["Top logo placement", "VIP table", "On-stage mention"], "revenue_share_pct": 0.0},
+  {"id": "tier-patron", "name": "Patron Collective", "price": 10000, "benefits": ["Recognition listing", "Preferred seating"], "revenue_share_pct": 0.10},
+  {"id": "tier-community", "name": "Community Circle", "price": 2500, "benefits": ["Acknowledgement", "Group seating"], "revenue_share_pct": 0.15}
+]

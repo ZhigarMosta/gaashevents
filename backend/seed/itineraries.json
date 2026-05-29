@@ -1,0 +1,24 @@
+[
+  {
+    "id": "itin-wknd-sample",
+    "name": "Saturday Casino Night (Wedding Weekend)",
+    "timeline": [
+      {"time": "18:00", "activity": "Reception & cocktail hour"},
+      {"time": "19:00", "activity": "Seat & dealer orientation"},
+      {"time": "19:30", "activity": "Casino play begins"},
+      {"time": "21:00", "activity": "Charity raffle & tier recognition"},
+      {"time": "22:30", "activity": "Last-call & winner announcements"}
+    ]
+  },
+  {
+    "id": "it-2026-nov-gala",
+    "name": "Weekend Gala — Sample Itinerary",
+    "timeline": [
+      {"time": "14:00", "activity": "Venue walkthrough & set-up"},
+      {"time": "18:00", "activity": "Welcome reception — cocktail hour"},
+      {"time": "19:30", "activity": "Dinner & program"},
+      {"time": "21:00", "activity": "Casino floor opens / Live auction"},
+      {"time": "23:30", "activity": "Donor stage moment"}
+    ]
+  }
+]
